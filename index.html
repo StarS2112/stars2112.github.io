@@ -171,7 +171,32 @@
   .more .label-open, .more[open] .label-closed{ display: none; }
   .more[open] .label-open{ display: inline; }
   .more[open] summary{ margin: 0 0 10px; padding: 0 0 10px; border-top: 0; border-bottom: 1px solid var(--outline); }
-  .more[open] .rows{ animation: popIn .25s ease both; }
+  .specs .head small{ color: var(--accent); font-weight: 500; letter-spacing: 0; margin-left: 6px; text-transform: none; }
+
+  /* full specs: the card widens into two columns (one on phones) */
+  .card{ transition: max-width .3s ease; }
+  .card:has(.more[open]){ max-width: 860px; }
+  .spec-cols{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 36px;
+    animation: popIn .25s ease both;
+  }
+  .spec-cols h3{
+    font: 700 0.85rem 'Google Sans Flex', sans-serif;
+    color: var(--accent);
+    margin: 4px 0 6px;
+  }
+  .spec-cols dl > div{
+    display: grid;
+    grid-template-columns: 104px 1fr;
+    gap: 12px;
+    padding: 7px 0;
+    border-top: 1px solid var(--outline);
+    line-height: 1.5;
+  }
+  .spec-cols dt{ color: var(--on-surface-dim); font-size: 0.74rem; padding-top: 1px; }
+  .spec-cols dd{ font: 500 0.84rem 'Inter', sans-serif; color: var(--on-surface); }
   .spec-link{
     color: var(--accent);
     text-decoration: none;
@@ -303,9 +328,14 @@
 
   :focus-visible{ outline: 2px solid var(--primary); outline-offset: 3px; }
 
+  @media (max-width: 720px){
+    .spec-cols{ grid-template-columns: 1fr; }
+  }
+
   @media (max-width: 420px){
     .row{ flex-direction: column; gap: 2px; }
     .row .v{ text-align: left; }
+    .spec-cols dl > div{ grid-template-columns: 92px 1fr; gap: 8px; }
     /* keep all seven icons on one row */
     .icons{ gap: 8px; }
     .icons a{ width: 42px; height: 42px; }
@@ -363,7 +393,7 @@
   </div>
 
   <div class="specs">
-    <div class="head"><span>Rig</span><span>Pearto Rig</span></div>
+    <div class="head"><span>Rig <small lang="ja">機器構成</small></span><span>Pearto Rig</span></div>
     <div class="rows">
       <div class="row"><span class="k">cpu</span><span class="v">AMD Ryzen 5 5600</span></div>
       <div class="row"><span class="k">gpu</span><span class="v">AMD Radeon RX 550</span></div>
@@ -372,26 +402,34 @@
     </div>
     <details class="more">
       <summary><span class="label-closed">show full specs</span><span class="label-open">hide full specs</span></summary>
-      <div class="rows">
-        <div class="row"><span class="k">motherboard</span><span class="v">ASUS PRIME B550M-A WIFI II</span></div>
-        <div class="row"><span class="k">cpu</span><span class="v">AMD Ryzen 5 5600 · 6 cores / 12 threads</span></div>
-        <div class="row"><span class="k">gpu</span><span class="v">AMD Radeon RX 550</span></div>
-        <div class="row"><span class="k">ram</span><span class="v">32GB Corsair Vengeance DDR4</span></div>
-        <div class="row"><span class="k">psu</span><span class="v">Corsair CX750 (2023)</span></div>
-        <div class="row"><span class="k">storage</span><span class="v">Kingston NV3 1TB NVMe</span></div>
-        <div class="row"><span class="k"></span><span class="v">AGI 500GB SSD</span></div>
-        <div class="row"><span class="k"></span><span class="v">WD Blue 500GB HDD</span></div>
-        <div class="row"><span class="k"></span><span class="v">Toshiba 500GB HDD</span></div>
-        <div class="row"><span class="k"></span><span class="v">Seagate 160GB HDD</span></div>
-        <div class="row"><span class="k">network</span><span class="v">Realtek Wi-Fi 6 + Bluetooth</span></div>
-        <div class="row"><span class="k">display</span><span class="v">Samsung LF27T35 · 27" 1080p</span></div>
-        <div class="row"><span class="k">keyboard</span><span class="v">Royal Kludge R65</span></div>
-        <div class="row"><span class="k">keypad</span><span class="v">Wooting UwU</span></div>
-        <div class="row"><span class="k">tablet</span><span class="v">One by Wacom (S)</span></div>
-        <div class="row"><span class="k">mic</span><span class="v">Razer Seiren Mini</span></div>
-        <div class="row"><span class="k">os</span><span class="v">NixOS + Windows 11 LTSC</span></div>
-        <div class="row"><span class="k">kernel</span><span class="v">CachyOS (EAC)</span></div>
-        <div class="row"><span class="k">shell</span><span class="v">Umbriel + Noctalia <a href="https://github.com/StarS2112/my-scuffed-nix" target="_blank" rel="noopener" class="spec-link">(dotfiles)</a></span></div>
+      <div class="spec-cols">
+        <section>
+          <h3>Machine</h3>
+          <dl>
+            <div><dt>Motherboard</dt><dd>ASUS PRIME B550M-A WIFI II</dd></div>
+            <div><dt>CPU</dt><dd>AMD Ryzen 5 5600 (6C/12T)</dd></div>
+            <div><dt>GPU</dt><dd>AMD Radeon RX 550</dd></div>
+            <div><dt>Memory</dt><dd>32GB Corsair Vengeance DDR4</dd></div>
+            <div><dt>PSU</dt><dd>Corsair CX750 (2023)</dd></div>
+            <div><dt>Storage</dt><dd>Kingston NV3 1TB NVMe<br>AGI 500GB SSD<br>WD Blue 500GB HDD<br>Toshiba 500GB HDD<br>Seagate 160GB HDD</dd></div>
+            <div><dt>Network</dt><dd>Realtek Wi-Fi 6 + Bluetooth</dd></div>
+            <div><dt>Monitor</dt><dd>Samsung LF27T35, 27" 1080p</dd></div>
+            <div><dt>OS</dt><dd>NixOS + Windows 11 LTSC</dd></div>
+            <div><dt>Kernel</dt><dd>CachyOS (EAC)</dd></div>
+            <div><dt>Compositor</dt><dd>Umbriel + Noctalia <a href="https://github.com/StarS2112/my-scuffed-nix" target="_blank" rel="noopener" class="spec-link">(dotfiles)</a></dd></div>
+          </dl>
+        </section>
+        <section>
+          <h3>Peripherals</h3>
+          <dl>
+            <div><dt>Keyboard</dt><dd>Royal Kludge RK65</dd></div>
+            <div><dt>Keypad</dt><dd>Wooting UwU</dd></div>
+            <div><dt>Tablet</dt><dd>Wacom CTH-480</dd></div>
+            <div><dt>Controller</dt><dd>8BitDo Ultimate 2C</dd></div>
+            <div><dt>IEM</dt><dd>Moondrop Chu II</dd></div>
+            <div><dt>Mic</dt><dd>Razer Seiren Mini</dd></div>
+          </dl>
+        </section>
       </div>
     </details>
   </div>
