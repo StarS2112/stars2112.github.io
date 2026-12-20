@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>stars21 pearto</title>
 <meta name="description" content="stars21: osu!, NixOS and stuff. Links, socials and my rig.">
-<meta name="theme-color" content="#150C0C">
+<meta name="theme-color" content="#1d100e">
 <link rel="icon" href="avatar.jpeg" type="image/jpeg">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://stars2112.github.io/">
@@ -21,13 +21,19 @@
 <link href="https://cdn.jsdelivr.net/npm/@fontsource/maple-mono@5.3.0/600.css" rel="stylesheet">
 <style>
   :root{
-    --bg: #150C0C;
-    --surface: #251512;
-    --primary: #B3221F;
-    --on-surface: #F1E7DE;
-    --on-surface-dim: #A98878;
-    --accent: #E85C4A;
-    --outline: #3B211D;
+    /* Noctalia (wallpaper, m3-content, dark) */
+    --bg: #1d100e;              /* surface */
+    --surface: #2a1c1a;         /* surface_container */
+    --surface-glass: rgba(42, 28, 26, 0.88);   /* cards: 88% like Noctalia's panels */
+    --primary: #ffb4a9;
+    --on-primary: #690001;
+    --on-surface: #f6ddd9;
+    --on-surface-dim: #e1bfba;  /* on_surface_variant */
+    --muted: #a88a85;           /* outline */
+    --accent: #ffb4a9;
+    --tertiary: #f4bd64;
+    --outline: #59413d;         /* outline_variant / unfocused border */
+    --radius: 1px;              /* Umbriel corner_radius = 1, Noctalia corner scale 0 */
   }
 
   *{ box-sizing: border-box; margin:0; padding:0; }
@@ -63,7 +69,7 @@
   .avatar{
     width: 180px; height: 180px;
     margin: 0 auto 22px;
-    background: linear-gradient(135deg, var(--primary), var(--accent) 140%);
+    background: var(--surface);
     display: block;
     object-fit: cover;
     clip-path: polygon(100.00% 50.00%, 99.96% 50.87%, 99.83% 51.74%, 99.61% 52.60%, 99.31% 53.45%, 98.94% 54.28%, 98.49% 55.10%, 97.97% 55.89%, 97.38% 56.66%, 96.75% 57.40%, 96.06% 58.12%, 95.35% 58.81%, 94.62% 59.48%, 93.91% 60.14%, 93.28% 60.79%, 92.91% 61.50%, 92.88% 62.30%, 93.09% 63.17%, 93.38% 64.10%, 93.68% 65.04%, 93.95% 66.00%, 94.19% 66.96%, 94.37% 67.92%, 94.49% 68.88%, 94.54% 69.83%, 94.52% 70.76%, 94.43% 71.67%, 94.27% 72.55%, 94.02% 73.41%, 93.70% 74.22%, 93.30% 75.00%, 92.83% 75.73%, 92.28% 76.42%, 91.66% 77.06%, 90.98% 77.64%, 90.24% 78.18%, 89.44% 78.66%, 88.60% 79.08%, 87.71% 79.46%, 86.78% 79.78%, 85.83% 80.07%, 84.86% 80.31%, 83.90% 80.52%, 82.96% 80.73%, 82.09% 80.99%, 81.41% 81.41%, 80.99% 82.09%, 80.73% 82.96%, 80.52% 83.90%, 80.31% 84.86%, 80.07% 85.83%, 79.78% 86.78%, 79.46% 87.71%, 79.08% 88.60%, 78.66% 89.44%, 78.18% 90.24%, 77.64% 90.98%, 77.06% 91.66%, 76.42% 92.28%, 75.73% 92.83%, 75.00% 93.30%, 74.22% 93.70%, 73.41% 94.02%, 72.55% 94.27%, 71.67% 94.43%, 70.76% 94.52%, 69.83% 94.54%, 68.88% 94.49%, 67.92% 94.37%, 66.96% 94.19%, 66.00% 93.95%, 65.04% 93.68%, 64.10% 93.38%, 63.17% 93.09%, 62.30% 92.88%, 61.50% 92.91%, 60.79% 93.28%, 60.14% 93.91%, 59.48% 94.62%, 58.81% 95.35%, 58.12% 96.06%, 57.40% 96.75%, 56.66% 97.38%, 55.89% 97.97%, 55.10% 98.49%, 54.28% 98.94%, 53.45% 99.31%, 52.60% 99.61%, 51.74% 99.83%, 50.87% 99.96%, 50.00% 100.00%, 49.13% 99.96%, 48.26% 99.83%, 47.40% 99.61%, 46.55% 99.31%, 45.72% 98.94%, 44.90% 98.49%, 44.11% 97.97%, 43.34% 97.38%, 42.60% 96.75%, 41.88% 96.06%, 41.19% 95.35%, 40.52% 94.62%, 39.86% 93.91%, 39.21% 93.28%, 38.50% 92.91%, 37.70% 92.88%, 36.83% 93.09%, 35.90% 93.38%, 34.96% 93.68%, 34.00% 93.95%, 33.04% 94.19%, 32.08% 94.37%, 31.12% 94.49%, 30.17% 94.54%, 29.24% 94.52%, 28.33% 94.43%, 27.45% 94.27%, 26.59% 94.02%, 25.78% 93.70%, 25.00% 93.30%, 24.27% 92.83%, 23.58% 92.28%, 22.94% 91.66%, 22.36% 90.98%, 21.82% 90.24%, 21.34% 89.44%, 20.92% 88.60%, 20.54% 87.71%, 20.22% 86.78%, 19.93% 85.83%, 19.69% 84.86%, 19.48% 83.90%, 19.27% 82.96%, 19.01% 82.09%, 18.59% 81.41%, 17.91% 80.99%, 17.04% 80.73%, 16.10% 80.52%, 15.14% 80.31%, 14.17% 80.07%, 13.22% 79.78%, 12.29% 79.46%, 11.40% 79.08%, 10.56% 78.66%, 9.76% 78.18%, 9.02% 77.64%, 8.34% 77.06%, 7.72% 76.42%, 7.17% 75.73%, 6.70% 75.00%, 6.30% 74.22%, 5.98% 73.41%, 5.73% 72.55%, 5.57% 71.67%, 5.48% 70.76%, 5.46% 69.83%, 5.51% 68.88%, 5.63% 67.92%, 5.81% 66.96%, 6.05% 66.00%, 6.32% 65.04%, 6.62% 64.10%, 6.91% 63.17%, 7.12% 62.30%, 7.09% 61.50%, 6.72% 60.79%, 6.09% 60.14%, 5.38% 59.48%, 4.65% 58.81%, 3.94% 58.12%, 3.25% 57.40%, 2.62% 56.66%, 2.03% 55.89%, 1.51% 55.10%, 1.06% 54.28%, 0.69% 53.45%, 0.39% 52.60%, 0.17% 51.74%, 0.04% 50.87%, 0.00% 50.00%, 0.04% 49.13%, 0.17% 48.26%, 0.39% 47.40%, 0.69% 46.55%, 1.06% 45.72%, 1.51% 44.90%, 2.03% 44.11%, 2.62% 43.34%, 3.25% 42.60%, 3.94% 41.88%, 4.65% 41.19%, 5.38% 40.52%, 6.09% 39.86%, 6.72% 39.21%, 7.09% 38.50%, 7.12% 37.70%, 6.91% 36.83%, 6.62% 35.90%, 6.32% 34.96%, 6.05% 34.00%, 5.81% 33.04%, 5.63% 32.08%, 5.51% 31.12%, 5.46% 30.17%, 5.48% 29.24%, 5.57% 28.33%, 5.73% 27.45%, 5.98% 26.59%, 6.30% 25.78%, 6.70% 25.00%, 7.17% 24.27%, 7.72% 23.58%, 8.34% 22.94%, 9.02% 22.36%, 9.76% 21.82%, 10.56% 21.34%, 11.40% 20.92%, 12.29% 20.54%, 13.22% 20.22%, 14.17% 19.93%, 15.14% 19.69%, 16.10% 19.48%, 17.04% 19.27%, 17.91% 19.01%, 18.59% 18.59%, 19.01% 17.91%, 19.27% 17.04%, 19.48% 16.10%, 19.69% 15.14%, 19.93% 14.17%, 20.22% 13.22%, 20.54% 12.29%, 20.92% 11.40%, 21.34% 10.56%, 21.82% 9.76%, 22.36% 9.02%, 22.94% 8.34%, 23.58% 7.72%, 24.27% 7.17%, 25.00% 6.70%, 25.78% 6.30%, 26.59% 5.98%, 27.45% 5.73%, 28.33% 5.57%, 29.24% 5.48%, 30.17% 5.46%, 31.12% 5.51%, 32.08% 5.63%, 33.04% 5.81%, 34.00% 6.05%, 34.96% 6.32%, 35.90% 6.62%, 36.83% 6.91%, 37.70% 7.12%, 38.50% 7.09%, 39.21% 6.72%, 39.86% 6.09%, 40.52% 5.38%, 41.19% 4.65%, 41.88% 3.94%, 42.60% 3.25%, 43.34% 2.62%, 44.11% 2.03%, 44.90% 1.51%, 45.72% 1.06%, 46.55% 0.69%, 47.40% 0.39%, 48.26% 0.17%, 49.13% 0.04%, 50.00% 0.00%, 50.87% 0.04%, 51.74% 0.17%, 52.60% 0.39%, 53.45% 0.69%, 54.28% 1.06%, 55.10% 1.51%, 55.89% 2.03%, 56.66% 2.62%, 57.40% 3.25%, 58.12% 3.94%, 58.81% 4.65%, 59.48% 5.38%, 60.14% 6.09%, 60.79% 6.72%, 61.50% 7.09%, 62.30% 7.12%, 63.17% 6.91%, 64.10% 6.62%, 65.04% 6.32%, 66.00% 6.05%, 66.96% 5.81%, 67.92% 5.63%, 68.88% 5.51%, 69.83% 5.46%, 70.76% 5.48%, 71.67% 5.57%, 72.55% 5.73%, 73.41% 5.98%, 74.22% 6.30%, 75.00% 6.70%, 75.73% 7.17%, 76.42% 7.72%, 77.06% 8.34%, 77.64% 9.02%, 78.18% 9.76%, 78.66% 10.56%, 79.08% 11.40%, 79.46% 12.29%, 79.78% 13.22%, 80.07% 14.17%, 80.31% 15.14%, 80.52% 16.10%, 80.73% 17.04%, 80.99% 17.91%, 81.41% 18.59%, 82.09% 19.01%, 82.96% 19.27%, 83.90% 19.48%, 84.86% 19.69%, 85.83% 19.93%, 86.78% 20.22%, 87.71% 20.54%, 88.60% 20.92%, 89.44% 21.34%, 90.24% 21.82%, 90.98% 22.36%, 91.66% 22.94%, 92.28% 23.58%, 92.83% 24.27%, 93.30% 25.00%, 93.70% 25.78%, 94.02% 26.59%, 94.27% 27.45%, 94.43% 28.33%, 94.52% 29.24%, 94.54% 30.17%, 94.49% 31.12%, 94.37% 32.08%, 94.19% 33.04%, 93.95% 34.00%, 93.68% 34.96%, 93.38% 35.90%, 93.09% 36.83%, 92.88% 37.70%, 92.91% 38.50%, 93.28% 39.21%, 93.91% 39.86%, 94.62% 40.52%, 95.35% 41.19%, 96.06% 41.88%, 96.75% 42.60%, 97.38% 43.34%, 97.97% 44.11%, 98.49% 44.90%, 98.94% 45.72%, 99.31% 46.55%, 99.61% 47.40%, 99.83% 48.26%, 99.96% 49.13%);
@@ -92,15 +98,14 @@
     width: 46px; height: 46px;
     display:flex; align-items:center; justify-content:center;
     background: var(--surface);
-    border: 1px solid var(--outline);
-    border-radius: 50%;
+    border-radius: var(--radius);
     color: var(--on-surface);
     transition: background .2s ease, color .2s ease, transform .2s ease;
   }
   .icons a svg{ width:19px; height:19px; }
   .icons a:hover{
     background: var(--primary);
-    color: #fff;
+    color: var(--on-primary);
     transform: translateY(-2px);
   }
 
@@ -110,11 +115,10 @@
     bottom: 120%;
     left: 50%;
     transform: translateX(-50%) translateY(4px);
-    background: var(--surface);
+    background: var(--outline);
     color: var(--on-surface);
-    border: 1px solid var(--outline);
     padding: 5px 11px;
-    border-radius: 8px;
+    border-radius: var(--radius);
     font-size: 0.72rem;
     font-weight: 600;
     white-space: nowrap;
@@ -140,9 +144,9 @@
     flex: 1 1 420px;
     min-width: 0;
     text-align: left;
-    background: var(--surface);
-    border: 1px solid var(--outline);
-    border-radius: 20px 20px 20px 6px;
+    background: var(--surface-glass);
+    backdrop-filter: blur(3px);
+    border-radius: var(--radius);
     padding: 22px 24px;
     font-family: 'Maple Mono', monospace;
     font-size: 0.82rem;
@@ -182,7 +186,7 @@
   .more .label-open, .more[open] .label-closed{ display: none; }
   .more[open] .label-open{ display: inline; }
   .more[open] summary{ margin: 0 0 10px; padding: 0 0 10px; border-top: 0; border-bottom: 1px solid var(--outline); }
-  .specs .head small{ color: var(--accent); font-weight: 500; letter-spacing: 0; margin-left: 6px; text-transform: none; }
+  .specs .head small{ color: var(--tertiary); font-weight: 500; letter-spacing: 0; margin-left: 6px; text-transform: none; }
 
   /* full specs: the card widens into two columns (one on phones) */
   .card{ transition: max-width .3s ease; }
@@ -197,15 +201,15 @@
     text-align: left;
     text-decoration: none;
     color: var(--on-surface);
-    background: var(--surface);
-    border: 1px solid var(--outline);
-    border-radius: 20px 20px 6px 20px;
+    background: var(--surface-glass);
+    backdrop-filter: blur(3px);
+    border-radius: var(--radius);
     padding: 22px 24px;
     font-family: 'Maple Mono', monospace;
     font-size: 0.82rem;
     transition: border-color .2s ease, transform .2s ease;
   }
-  .dotfiles:hover{ border-color: var(--primary); transform: translateY(-2px); }
+  .dotfiles:hover{ box-shadow: inset 0 0 0 2px var(--primary); transform: translateY(-2px); }
   .dotfiles .repo{
     font: 400 1.05rem 'Mochiy Pop One', sans-serif;
     color: var(--accent);
@@ -217,12 +221,13 @@
     margin-top: auto;
     align-self: flex-start;
     padding: 6px 14px;
-    border: 1px solid var(--outline);
-    border-radius: 999px;
+    background: var(--outline);
+    color: var(--on-surface-dim);
+    border-radius: var(--radius);
     font-size: 0.75rem;
     transition: background .2s ease, color .2s ease;
   }
-  .dotfiles:hover .go{ background: var(--primary); color: #fff; }
+  .dotfiles:hover .go{ background: var(--primary); color: var(--on-primary); }
   .spec-cols{
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -262,13 +267,12 @@
     width: 42px; height: 42px;
     display:flex; align-items:center; justify-content:center;
     background: var(--surface);
-    border: 1px solid var(--outline);
-    border-radius: 50%;
+    border-radius: var(--radius);
     color: var(--on-surface);
     cursor: pointer;
     transition: background .2s ease, color .2s ease;
   }
-  .sound-toggle:hover{ background: var(--primary); color: #fff; }
+  .sound-toggle:hover{ background: var(--primary); color: var(--on-primary); }
   .sound-toggle svg{ width:18px; height:18px; }
   .sound-toggle .icon-off{ display: none; }
   .sound-toggle.playing .icon-on{ display: none; }
@@ -342,8 +346,7 @@
     margin-top: 6px;
     padding: 8px 20px;
     background: var(--surface);
-    border: 1px solid var(--outline);
-    border-radius: 999px;
+    border-radius: var(--radius);
     color: var(--on-surface);
     font: 400 0.8rem 'Mochiy Pop One', sans-serif;
     letter-spacing: 0.03em;
@@ -353,7 +356,7 @@
   }
   #loader.ready{ cursor: pointer; }
   #loader.ready .loader-enter{ opacity: 1; transform: none; }
-  #loader.ready:hover .loader-enter{ background: var(--primary); color: #fff; }
+  #loader.ready:hover .loader-enter{ background: var(--primary); color: var(--on-primary); }
 
   @keyframes popIn{
     from{ opacity: 0; transform: scale(.8); }
@@ -502,8 +505,8 @@
   var w, h, particles;
   var mouse = { x: null, y: null, active: false };
 
-  var LINE_COLOR = '169, 136, 120';
-  var MOUSE_LINE_COLOR = '232, 92, 74';
+  var LINE_COLOR = '168, 138, 133';        // Noctalia outline
+  var MOUSE_LINE_COLOR = '255, 180, 169';  // Noctalia primary
   var MAX_DIST = 130;
   var MOUSE_DIST = 240;
 
@@ -745,9 +748,9 @@
     var lo = 40, hi = 16000;   // Hz range shown, spaced logarithmically like cava
 
     var grad = vizCtx.createLinearGradient(0, h, 0, 0);
-    grad.addColorStop(0, 'rgba(179, 34, 31, 0.5)');    // --primary at the bottom
-    grad.addColorStop(0.55, 'rgba(232, 92, 74, 0.42)');  // --accent
-    grad.addColorStop(1, 'rgba(255, 196, 160, 0.35)');  // light peach at the top
+    grad.addColorStop(0, 'rgba(89, 65, 61, 0.6)');      // outline_variant at the bottom
+    grad.addColorStop(0.55, 'rgba(255, 180, 169, 0.4)'); // primary
+    grad.addColorStop(1, 'rgba(246, 221, 217, 0.35)');  // on_surface at the top
     vizCtx.fillStyle = grad;
 
     for (var i = 0; i < count; i++){
