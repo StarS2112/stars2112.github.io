@@ -126,8 +126,17 @@
     transform: translateX(-50%) translateY(0);
   }
 
-  .specs{
+  /* rig + dotfiles side by side; the rig takes the full row when its full specs are open */
+  .boxes{
     margin-top: 44px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: stretch;
+  }
+  .specs{
+    flex: 1 1 420px;
+    min-width: 0;
     text-align: left;
     background: var(--surface);
     border: 1px solid var(--outline);
@@ -137,17 +146,17 @@
     font-size: 0.82rem;
     line-height: 1.9;
   }
-  .specs .head{
+  .specs .head, .dotfiles .head{
     display:flex; justify-content:space-between; align-items:center;
     margin-bottom: 10px;
     padding-bottom: 10px;
     border-bottom: 1px solid var(--outline);
   }
-  .specs .head span:first-child{
+  .specs .head span:first-child, .dotfiles .head span:first-child{
     font-weight:600; color: var(--on-surface);
     text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.75rem;
   }
-  .specs .head span:last-child{ color: var(--on-surface-dim); font-size: 0.75rem; }
+  .specs .head span:last-child, .dotfiles .head span:last-child{ color: var(--on-surface-dim); font-size: 0.75rem; }
 
   .row{ display:flex; justify-content:space-between; gap: 12px; }
   .row .k{ color: var(--on-surface-dim); }
@@ -175,7 +184,43 @@
 
   /* full specs: the card widens into two columns (one on phones) */
   .card{ transition: max-width .3s ease; }
+  .card{ max-width: 780px; }
   .card:has(.more[open]){ max-width: 860px; }
+  .specs:has(.more[open]){ flex-basis: 100%; }
+
+  .dotfiles{
+    flex: 1 1 240px;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    text-decoration: none;
+    color: var(--on-surface);
+    background: var(--surface);
+    border: 1px solid var(--outline);
+    border-radius: 20px 20px 6px 20px;
+    padding: 22px 24px;
+    font-family: 'Maple Mono', monospace;
+    font-size: 0.82rem;
+    transition: border-color .2s ease, transform .2s ease;
+  }
+  .dotfiles:hover{ border-color: var(--primary); transform: translateY(-2px); }
+  .dotfiles .repo{
+    font: 700 1.05rem 'Google Sans Flex', sans-serif;
+    color: var(--accent);
+  }
+  .dotfiles ul{ list-style: none; margin: 8px 0 14px; line-height: 1.9; }
+  .dotfiles li{ color: var(--on-surface-dim); }
+  .dotfiles li::before{ content: "› "; color: var(--accent); }
+  .dotfiles .go{
+    margin-top: auto;
+    align-self: flex-start;
+    padding: 6px 14px;
+    border: 1px solid var(--outline);
+    border-radius: 999px;
+    font-size: 0.75rem;
+    transition: background .2s ease, color .2s ease;
+  }
+  .dotfiles:hover .go{ background: var(--primary); color: #fff; }
   .spec-cols{
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -197,12 +242,6 @@
   }
   .spec-cols dt{ color: var(--on-surface-dim); font-size: 0.74rem; padding-top: 1px; }
   .spec-cols dd{ font: 500 0.84rem 'Inter', sans-serif; color: var(--on-surface); }
-  .spec-link{
-    color: var(--accent);
-    text-decoration: none;
-    border-bottom: 1px dashed var(--accent);
-  }
-  .spec-link:hover{ border-bottom-style: solid; }
 
   .visits{
     display: block;
@@ -392,46 +431,59 @@
     </a>
   </div>
 
-  <div class="specs">
-    <div class="head"><span>Rig <small lang="ja">機器構成</small></span><span>Pearto Rig</span></div>
-    <div class="rows">
-      <div class="row"><span class="k">cpu</span><span class="v">AMD Ryzen 5 5600</span></div>
-      <div class="row"><span class="k">gpu</span><span class="v">AMD Radeon RX 550</span></div>
-      <div class="row"><span class="k">ram</span><span class="v">32GB Corsair Vengeance DDR4</span></div>
-      <div class="row"><span class="k">os</span><span class="v">NixOS</span></div>
-    </div>
-    <details class="more">
-      <summary><span class="label-closed">show full specs</span><span class="label-open">hide full specs</span></summary>
-      <div class="spec-cols">
-        <section>
-          <h3>Machine</h3>
-          <dl>
-            <div><dt>Motherboard</dt><dd>ASUS PRIME B550M-A WIFI II</dd></div>
-            <div><dt>CPU</dt><dd>AMD Ryzen 5 5600 (6C/12T)</dd></div>
-            <div><dt>GPU</dt><dd>AMD Radeon RX 550</dd></div>
-            <div><dt>Memory</dt><dd>32GB Corsair Vengeance DDR4</dd></div>
-            <div><dt>PSU</dt><dd>Corsair CX750 (2023)</dd></div>
-            <div><dt>Storage</dt><dd>Kingston NV3 1TB NVMe<br>AGI 500GB SSD<br>WD Blue 500GB HDD<br>Toshiba 500GB HDD<br>Seagate 160GB HDD</dd></div>
-            <div><dt>Network</dt><dd>Realtek Wi-Fi 6 + Bluetooth</dd></div>
-            <div><dt>Monitor</dt><dd>Samsung LF27T35, 27" 1080p</dd></div>
-            <div><dt>OS</dt><dd>NixOS + Windows 11 LTSC</dd></div>
-            <div><dt>Kernel</dt><dd>CachyOS (EAC)</dd></div>
-            <div><dt>Compositor</dt><dd>Umbriel + Noctalia <a href="https://github.com/StarS2112/my-scuffed-nix" target="_blank" rel="noopener" class="spec-link">(dotfiles)</a></dd></div>
-          </dl>
-        </section>
-        <section>
-          <h3>Peripherals</h3>
-          <dl>
-            <div><dt>Keyboard</dt><dd>Royal Kludge RK65</dd></div>
-            <div><dt>Keypad</dt><dd>Wooting UwU</dd></div>
-            <div><dt>Tablet</dt><dd>Wacom CTH-480</dd></div>
-            <div><dt>Controller</dt><dd>8BitDo Ultimate 2C</dd></div>
-            <div><dt>IEM</dt><dd>Moondrop Chu II</dd></div>
-            <div><dt>Mic</dt><dd>Razer Seiren Mini</dd></div>
-          </dl>
-        </section>
+  <div class="boxes">
+    <div class="specs">
+      <div class="head"><span>Rig <small lang="ja">機器構成</small></span><span>Pearto Rig</span></div>
+      <div class="rows">
+        <div class="row"><span class="k">cpu</span><span class="v">AMD Ryzen 5 5600</span></div>
+        <div class="row"><span class="k">gpu</span><span class="v">AMD Radeon RX 550</span></div>
+        <div class="row"><span class="k">ram</span><span class="v">32GB Corsair Vengeance DDR4</span></div>
+        <div class="row"><span class="k">os</span><span class="v">NixOS</span></div>
       </div>
-    </details>
+      <details class="more">
+        <summary><span class="label-closed">show full specs</span><span class="label-open">hide full specs</span></summary>
+        <div class="spec-cols">
+          <section>
+            <h3>Machine</h3>
+            <dl>
+              <div><dt>Motherboard</dt><dd>ASUS PRIME B550M-A WIFI II</dd></div>
+              <div><dt>CPU</dt><dd>AMD Ryzen 5 5600 (6C/12T)</dd></div>
+              <div><dt>GPU</dt><dd>AMD Radeon RX 550</dd></div>
+              <div><dt>Memory</dt><dd>32GB Corsair Vengeance DDR4</dd></div>
+              <div><dt>PSU</dt><dd>Corsair CX750 (2023)</dd></div>
+              <div><dt>Storage</dt><dd>Kingston NV3 1TB NVMe<br>AGI 500GB SSD<br>WD Blue 500GB HDD<br>Toshiba 500GB HDD<br>Seagate 160GB HDD</dd></div>
+              <div><dt>Network</dt><dd>Realtek Wi-Fi 6 + Bluetooth</dd></div>
+              <div><dt>Monitor</dt><dd>Samsung LF27T35, 27" 1080p</dd></div>
+              <div><dt>OS</dt><dd>NixOS + Windows 11 LTSC</dd></div>
+              <div><dt>Kernel</dt><dd>CachyOS (EAC)</dd></div>
+              <div><dt>Compositor</dt><dd>Umbriel + Noctalia</dd></div>
+            </dl>
+          </section>
+          <section>
+            <h3>Peripherals</h3>
+            <dl>
+              <div><dt>Keyboard</dt><dd>Royal Kludge RK65</dd></div>
+              <div><dt>Keypad</dt><dd>Wooting UwU</dd></div>
+              <div><dt>Tablet</dt><dd>Wacom CTH-480</dd></div>
+              <div><dt>Controller</dt><dd>8BitDo Ultimate 2C</dd></div>
+              <div><dt>IEM</dt><dd>Moondrop Chu II</dd></div>
+              <div><dt>Mic</dt><dd>Razer Seiren Mini</dd></div>
+            </dl>
+          </section>
+        </div>
+      </details>
+    </div>
+    <a class="dotfiles" href="https://github.com/StarS2112/my-scuffed-nix" target="_blank" rel="noopener">
+      <div class="head"><span>Dotfiles</span><span>NixOS flake</span></div>
+      <div class="repo">my-scuffed-nix</div>
+      <ul>
+        <li>Umbriel + Noctalia desktop</li>
+        <li>Fortnite (EAC) on NixOS</li>
+        <li>one-click Reboot to Windows</li>
+        <li>optional app groups</li>
+      </ul>
+      <span class="go">view on GitHub →</span>
+    </a>
   </div>
 
   <a class="visits" href="https://hits.sh/stars2112.github.io/"><img alt="Hits" src="https://hits.sh/stars2112.github.io.svg?color=ffb4a9"/></a>
@@ -585,6 +637,7 @@
   var loaderRing = document.getElementById('loaderRing');
   // The music doesn't block the loader; it keeps loading in the background.
   var loadTasks = { image: false, fonts: false };
+  var wantEnter = false;
 
   function updateLoadProgress(){
     var keys = Object.keys(loadTasks), done = 0;
@@ -593,6 +646,7 @@
     if (done === keys.length && !loader.classList.contains('ready')){
       loader.classList.add('ready');
       loader.focus({ preventScroll: true });
+      if (wantEnter) enter();   // clicked while still loading
     }
   }
 
@@ -727,7 +781,8 @@
   }
 
   function enter(){
-    if (!loader.classList.contains('ready') || loader.classList.contains('hidden')) return;
+    if (loader.classList.contains('hidden')) return;
+    if (!loader.classList.contains('ready')){ wantEnter = true; return; }
     loader.classList.add('hidden');
     playMusic();
   }
