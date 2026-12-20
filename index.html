@@ -113,7 +113,9 @@
     border-radius: 28px;
     font-size: 0.74rem;
     line-height: 1.45;
-    animation: popIn .3s ease both, cloudFloat 4s ease-in-out .3s infinite alternate;
+    animation: popIn .3s ease both, cloudFloat 3.2s ease-in-out .3s infinite alternate;
+    will-change: transform;      /* own GPU layer: smooth sub-pixel drift instead of 1px steps */
+    backface-visibility: hidden;
   }
   .presence::before, .presence::after{   /* the cloud's bumps */
     content: "";
@@ -141,8 +143,8 @@
   .t-dot.small{ width: 8px; height: 8px; left: calc(100% + 2px); top: 58%; }
   .t-dot.big{ width: 14px; height: 14px; left: calc(100% + 14px); top: 44%; }
   @keyframes cloudFloat{
-    from{ transform: translateY(-50%); }
-    to{ transform: translateY(calc(-50% - 5px)); }
+    from{ transform: translate3d(0, -50%, 0); }
+    to{ transform: translate3d(0, calc(-50% - 7px), 0); }
   }
   .presence .p-status{ color: var(--primary); font-weight: 700; }
   .presence .p-activity{ color: var(--on-surface); overflow-wrap: anywhere; }
