@@ -152,6 +152,26 @@
   .row{ display:flex; justify-content:space-between; gap: 12px; }
   .row .k{ color: var(--on-surface-dim); }
   .row .v{ color: var(--on-surface); font-weight: 600; text-align: right; }
+  /* short list, then "show full specs" swaps it for the full one */
+  .specs:has(.more[open]) > .rows{ display: none; }
+  .more summary{
+    list-style: none;
+    cursor: pointer;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--outline);
+    color: var(--accent);
+    font-size: 0.75rem;
+    text-align: center;
+    user-select: none;
+  }
+  .more summary::-webkit-details-marker{ display: none; }
+  .more summary::after{ content: " ▾"; }
+  .more[open] summary::after{ content: " ▴"; }
+  .more .label-open, .more[open] .label-closed{ display: none; }
+  .more[open] .label-open{ display: inline; }
+  .more[open] summary{ margin: 0 0 10px; padding: 0 0 10px; border-top: 0; border-bottom: 1px solid var(--outline); }
+  .more[open] .rows{ animation: popIn .25s ease both; }
   .spec-link{
     color: var(--accent);
     text-decoration: none;
@@ -344,13 +364,36 @@
 
   <div class="specs">
     <div class="head"><span>Rig</span><span>Pearto Rig</span></div>
-    <div class="row"><span class="k">motherboard</span><span class="v">ASUS PRIME B550M-A WIFI II</span></div>
-    <div class="row"><span class="k">cpu</span><span class="v">AMD Ryzen 5 5600</span></div>
-    <div class="row"><span class="k">gpu</span><span class="v">AMD Radeon RX 550</span></div>
-    <div class="row"><span class="k">ram</span><span class="v">32GB Corsair Vengeance DDR4</span></div>
-    <div class="row"><span class="k">display</span><span class="v">Samsung LF27T35</span></div>
-    <div class="row"><span class="k">os</span><span class="v">NixOS</span></div>
-    <div class="row"><span class="k">shell</span><span class="v">Umbriel + Noctalia <a href="https://github.com/StarS2112/my-scuffed-nix" target="_blank" rel="noopener" class="spec-link">(dotfiles)</a></span></div>
+    <div class="rows">
+      <div class="row"><span class="k">cpu</span><span class="v">AMD Ryzen 5 5600</span></div>
+      <div class="row"><span class="k">gpu</span><span class="v">AMD Radeon RX 550</span></div>
+      <div class="row"><span class="k">ram</span><span class="v">32GB Corsair Vengeance DDR4</span></div>
+      <div class="row"><span class="k">os</span><span class="v">NixOS</span></div>
+    </div>
+    <details class="more">
+      <summary><span class="label-closed">show full specs</span><span class="label-open">hide full specs</span></summary>
+      <div class="rows">
+        <div class="row"><span class="k">motherboard</span><span class="v">ASUS PRIME B550M-A WIFI II</span></div>
+        <div class="row"><span class="k">cpu</span><span class="v">AMD Ryzen 5 5600 · 6 cores / 12 threads</span></div>
+        <div class="row"><span class="k">gpu</span><span class="v">AMD Radeon RX 550</span></div>
+        <div class="row"><span class="k">ram</span><span class="v">32GB Corsair Vengeance DDR4</span></div>
+        <div class="row"><span class="k">psu</span><span class="v">Corsair CX750 (2023)</span></div>
+        <div class="row"><span class="k">storage</span><span class="v">Kingston NV3 1TB NVMe</span></div>
+        <div class="row"><span class="k"></span><span class="v">AGI 500GB SSD</span></div>
+        <div class="row"><span class="k"></span><span class="v">WD Blue 500GB HDD</span></div>
+        <div class="row"><span class="k"></span><span class="v">Toshiba 500GB HDD</span></div>
+        <div class="row"><span class="k"></span><span class="v">Seagate 160GB HDD</span></div>
+        <div class="row"><span class="k">network</span><span class="v">Realtek Wi-Fi 6 + Bluetooth</span></div>
+        <div class="row"><span class="k">display</span><span class="v">Samsung LF27T35 · 27" 1080p</span></div>
+        <div class="row"><span class="k">keyboard</span><span class="v">Royal Kludge R65</span></div>
+        <div class="row"><span class="k">keypad</span><span class="v">Wooting UwU</span></div>
+        <div class="row"><span class="k">tablet</span><span class="v">One by Wacom (S)</span></div>
+        <div class="row"><span class="k">mic</span><span class="v">Razer Seiren Mini</span></div>
+        <div class="row"><span class="k">os</span><span class="v">NixOS + Windows 11 LTSC</span></div>
+        <div class="row"><span class="k">kernel</span><span class="v">CachyOS (EAC)</span></div>
+        <div class="row"><span class="k">shell</span><span class="v">Umbriel + Noctalia <a href="https://github.com/StarS2112/my-scuffed-nix" target="_blank" rel="noopener" class="spec-link">(dotfiles)</a></span></div>
+      </div>
+    </details>
   </div>
 
   <a class="visits" href="https://hits.sh/stars2112.github.io/"><img alt="Hits" src="https://hits.sh/stars2112.github.io.svg?color=ffb4a9"/></a>
