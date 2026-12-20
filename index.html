@@ -4,6 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>stars21 pearto</title>
+<meta name="description" content="stars21: osu!, NixOS and stuff. Links, socials and my rig.">
+<meta name="theme-color" content="#150C0C">
+<link rel="icon" href="avatar.jpeg" type="image/jpeg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://stars2112.github.io/">
+<meta property="og:title" content="stars21">
+<meta property="og:description" content="恋をして　ふられ　また　捨てられて">
+<meta property="og:image" content="https://stars2112.github.io/avatar.jpeg">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&family=Inter:opsz,wght@14..32,100..900&display=swap" rel="stylesheet">
@@ -243,6 +252,23 @@
     animation: popIn .5s cubic-bezier(.34,1.56,.64,1) .2s both;
   }
 
+  .loader-enter{
+    margin-top: 6px;
+    padding: 8px 20px;
+    background: var(--surface);
+    border: 1px solid var(--outline);
+    border-radius: 999px;
+    color: var(--on-surface);
+    font: 600 0.8rem 'Maple Mono', monospace;
+    letter-spacing: 0.05em;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity .3s ease, transform .3s ease, background .2s ease;
+  }
+  #loader.ready{ cursor: pointer; }
+  #loader.ready .loader-enter{ opacity: 1; transform: none; }
+  #loader.ready:hover .loader-enter{ background: var(--primary); color: #fff; }
+
   @keyframes popIn{
     from{ opacity: 0; transform: scale(.8); }
     to{ opacity: 1; transform: scale(1); }
@@ -260,24 +286,28 @@
   @media (max-width: 420px){
     .row{ flex-direction: column; gap: 2px; }
     .row .v{ text-align: left; }
+    /* keep all seven icons on one row */
+    .icons{ gap: 8px; }
+    .icons a{ width: 42px; height: 42px; }
   }
 </style>
 </head>
 <body>
 
-<div id="loader">
+<div id="loader" role="button" tabindex="0" aria-label="Enter the site">
   <div class="loader-ring" id="loaderRing">
     <img class="avatar loader-avatar" src="avatar.jpeg" alt="">
   </div>
   <div class="loader-name">stars21</div>
-  <div class="loader-quote">恋をして　ふられ　また　捨てられて</div>
+  <div class="loader-quote" lang="ja">恋をして　ふられ　また　捨てられて</div>
+  <div class="loader-enter">click to enter</div>
 </div>
 
 <canvas id="net" aria-hidden="true"></canvas>
 
 <audio id="bgm" src="theme.mp3" loop preload="auto"></audio>
 <canvas id="viz" aria-hidden="true"></canvas>
-<button class="sound-toggle" id="soundToggle" aria-label="Toggle sound" type="button">
+<button class="sound-toggle" id="soundToggle" aria-label="Music" aria-pressed="false" type="button">
   <svg class="icon-on" viewBox="0 0 24 24" fill="currentColor"><path d="M3 10v4h4l5 5V5L7 10H3Zm13.5 2a4.5 4.5 0 0 0-2.5-4.03v8.06A4.5 4.5 0 0 0 16.5 12ZM14 3.23v2.06c3.39.9 5.5 3.9 5.5 6.71s-2.11 5.81-5.5 6.71v2.06c4.5-.93 7.5-4.7 7.5-8.77s-3-7.84-7.5-8.77Z"/></svg>
   <svg class="icon-off" viewBox="0 0 24 24" fill="currentColor"><path d="M3 10v4h4l5 5V5L7 10H3Zm13.06-1.94-1.41 1.41L16.17 12l-1.52 1.53 1.41 1.41L17.59 13l1.53 1.53 1.41-1.41L19 11.59l1.53-1.53-1.41-1.41L17.59 10.17 16.06 8.66Z"/></svg>
 </button>
@@ -286,7 +316,7 @@
   <img class="avatar" src="avatar.jpeg" alt="stars21 avatar">
 
   <h1>stars21</h1>
-  <p class="tagline">恋をして　ふられ　また　捨てられて</p>
+  <p class="tagline" lang="ja">恋をして　ふられ　また　捨てられて</p>
 
   <div class="icons">
     <a href="https://github.com/StarS2112" target="_blank" rel="noopener" aria-label="GitHub">
@@ -314,7 +344,7 @@
 
   <div class="specs">
     <div class="head"><span>Rig</span><span>Pearto Rig</span></div>
-    <div class="row"><span class="k">motherboard</span><span class="v">A320M-S2H</span></div>
+    <div class="row"><span class="k">motherboard</span><span class="v">ASUS PRIME B550M-A WIFI II</span></div>
     <div class="row"><span class="k">cpu</span><span class="v">AMD Ryzen 5 5600</span></div>
     <div class="row"><span class="k">gpu</span><span class="v">AMD Radeon RX 550</span></div>
     <div class="row"><span class="k">ram</span><span class="v">32GB Corsair Vengeance DDR4</span></div>
@@ -448,20 +478,17 @@
   // --- loading screen ---
   var loader = document.getElementById('loader');
   var loaderRing = document.getElementById('loaderRing');
-  var loadTasks = { image: false, audio: false, fonts: false };
+  // The music doesn't block the loader; it keeps loading in the background.
+  var loadTasks = { image: false, fonts: false };
 
   function updateLoadProgress(){
-    var done = 0;
-    for (var key in loadTasks) if (loadTasks[key]) done++;
-    var pct = (done / 3) * 100;
-    loaderRing.style.setProperty('--progress', pct);
-    if (done >= 3) hideLoader();
-  }
-
-  function hideLoader(){
-    setTimeout(function(){
-      loader.classList.add('hidden');
-    }, 250);
+    var keys = Object.keys(loadTasks), done = 0;
+    keys.forEach(function(k){ if (loadTasks[k]) done++; });
+    loaderRing.style.setProperty('--progress', (done / keys.length) * 100);
+    if (done === keys.length && !loader.classList.contains('ready')){
+      loader.classList.add('ready');
+      loader.focus({ preventScroll: true });
+    }
   }
 
   var loaderAvatarImg = document.querySelector('.loader-avatar');
@@ -473,8 +500,6 @@
   }
 
   var bgm = document.getElementById('bgm');
-  bgm.addEventListener('canplaythrough', function(){ loadTasks.audio = true; updateLoadProgress(); }, { once: true });
-  bgm.addEventListener('error', function(){ loadTasks.audio = true; updateLoadProgress(); }, { once: true });
 
   if (document.fonts && document.fonts.ready){
     document.fonts.ready.then(function(){ loadTasks.fonts = true; updateLoadProgress(); });
@@ -485,7 +510,6 @@
   // safety net: never let the loader hang forever if something fails to fire
   setTimeout(function(){
     loadTasks.image = true;
-    loadTasks.audio = true;
     loadTasks.fonts = true;
     updateLoadProgress();
   }, 6000);
@@ -526,14 +550,26 @@
     analyser.fftSize = 512;
     analyser.smoothingTimeConstant = 0.6;
     freqData = new Uint8Array(analyser.frequencyBinCount);
+    smoothed = new Float32Array(analyser.frequencyBinCount);
     source.connect(analyser);
     analyser.connect(audioCtx.destination);
-    drawViz();
+  }
+
+  // Draws only while the music plays; stops (and clears) when it's paused.
+  var smoothed, vizRunning = false;
+  function startViz(){
+    if (vizRunning || !analyser) return;
+    vizRunning = true;
+    requestAnimationFrame(drawViz);
   }
 
   function drawViz(){
+    if (bgm.paused){
+      vizRunning = false;
+      vizCtx.clearRect(0, 0, window.innerWidth, vizHeight);
+      return;
+    }
     requestAnimationFrame(drawViz);
-    if (!analyser) return;
     analyser.getByteFrequencyData(freqData);
 
     var vw = window.innerWidth;
@@ -542,7 +578,6 @@
 
     var n = freqData.length;
     var smoothWindow = 2;
-    var smoothed = new Array(n);
     for (var i = 0; i < n; i++){
       var sum = 0, count = 0;
       for (var j = -smoothWindow; j <= smoothWindow; j++){
@@ -570,37 +605,35 @@
   // --- end visualizer setup ---
 
   bgm.volume = FIXED_VOLUME;
-  bgm.muted = true;
-  bgm.play().catch(function(){ /* ignored — will start on first interaction below */ });
 
-  function unmuteOnFirstInteraction(){
-    setupVisualizer();
-    bgm.muted = false;
-    if (bgm.paused) bgm.play();
-    toggle.classList.add('playing');
-    window.removeEventListener('pointerdown', unmuteOnFirstInteraction);
-    window.removeEventListener('pointermove', unmuteOnFirstInteraction);
-    window.removeEventListener('touchstart', unmuteOnFirstInteraction);
-    window.removeEventListener('keydown', unmuteOnFirstInteraction);
-    window.removeEventListener('scroll', unmuteOnFirstInteraction);
+  // Browsers only allow sound after a click, tap or key press, so the music starts with
+  // "click to enter". The button and the visualizer follow the real playback state.
+  function setPlaying(on){
+    toggle.classList.toggle('playing', on);
+    toggle.setAttribute('aria-pressed', on ? 'true' : 'false');
   }
-  window.addEventListener('pointerdown', unmuteOnFirstInteraction, { once: true });
-  window.addEventListener('pointermove', unmuteOnFirstInteraction, { once: true });
-  window.addEventListener('touchstart', unmuteOnFirstInteraction, { once: true, passive: true });
-  window.addEventListener('keydown', unmuteOnFirstInteraction, { once: true });
-  window.addEventListener('scroll', unmuteOnFirstInteraction, { once: true, passive: true });
+  bgm.addEventListener('play', function(){ setPlaying(true); startViz(); });
+  bgm.addEventListener('pause', function(){ setPlaying(false); });
 
-  toggle.addEventListener('click', function(e){
-    e.stopPropagation();
+  function playMusic(){
     setupVisualizer();
-    if (bgm.paused || bgm.muted){
-      bgm.muted = false;
-      bgm.play();
-      toggle.classList.add('playing');
-    } else {
-      bgm.pause();
-      toggle.classList.remove('playing');
-    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    bgm.play().catch(function(){ setPlaying(false); });
+  }
+
+  function enter(){
+    if (!loader.classList.contains('ready') || loader.classList.contains('hidden')) return;
+    loader.classList.add('hidden');
+    playMusic();
+  }
+  loader.addEventListener('click', enter);
+  loader.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); enter(); }
+  });
+
+  toggle.addEventListener('click', function(){
+    if (bgm.paused) playMusic();
+    else bgm.pause();
   });
 })();
 </script>
