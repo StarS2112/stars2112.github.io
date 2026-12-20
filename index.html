@@ -356,7 +356,8 @@
   }
   #loader.ready{ cursor: pointer; }
   #loader.ready .loader-enter{ opacity: 1; transform: none; }
-  #loader.ready:hover .loader-enter{ background: var(--primary); color: var(--on-primary); }
+  #loader.ready .loader-enter:hover,
+  #loader.ready:focus-visible .loader-enter{ background: var(--primary); color: var(--on-primary); }
 
   @keyframes popIn{
     from{ opacity: 0; transform: scale(.8); }
@@ -650,7 +651,6 @@
     loaderRing.style.setProperty('--progress', (done / keys.length) * 100);
     if (done === keys.length && !loader.classList.contains('ready')){
       loader.classList.add('ready');
-      loader.focus({ preventScroll: true });
       if (wantEnter) enter();   // clicked while still loading
     }
   }
@@ -805,7 +805,9 @@
     playMusic();
   }
   loader.addEventListener('click', enter);
-  loader.addEventListener('keydown', function(e){
+  // Enter/Space anywhere enters while the loading screen is up (no auto-focus needed)
+  window.addEventListener('keydown', function(e){
+    if (loader.classList.contains('hidden')) return;
     if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); enter(); }
   });
 
